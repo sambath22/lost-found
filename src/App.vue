@@ -1,10 +1,9 @@
 <template>
-  <h1>You did it!</h1>
-
+  <router-view />
 </template>
 
-<script setup></script>
-
-
-
-<style scoped></style>
+<style>
+body {
+  margin: 0;
+}
+</style>

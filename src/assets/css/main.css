@@ -1,0 +1,7 @@
+:root{
+    --primary-color: rgb(0, 81, 255);
+    --primary-color-shadow: rgba(0, 81, 255, 0.3);
+    --secondary-color: rgb(119, 162, 255);
+    --secondary-color-shadow: rgba(119, 162, 255, 0.3);
+    
+}

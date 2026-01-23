@@ -25,8 +25,8 @@ const routes = [
   // -------------------------
   // Auth Routes
   // -------------------------
-  // { path: "/", name: "Register", component: Register },
-  // { path: "/login", name: "Login", component: Login },
+  { path: "/", name: "Register", component: Register },
+  { path: "/login", name: "Login", component: Login },
   {
     path: "/forgot-password",
     name: "ForgotPassword",
@@ -79,13 +79,13 @@ const router = createRouter({
 // =========================
 // Navigation Guards (Optional)
 // =========================
-// router.beforeEach((to, from, next) => {
-//   if (to.meta.requiresAuth) {
-//     // Example: check if user is logged in
-//     const isAuthenticated = Boolean(localStorage.getItem("token"));
-//     if (!isAuthenticated) return next("/login");
-//   }
-//   next();
-// });
+router.beforeEach((to, from, next) => {
+  if (to.meta.requiresAuth) {
+    // Example: check if user is logged in
+    const isAuthenticated = Boolean(localStorage.getItem("token"));
+    if (!isAuthenticated) return next("/login");
+  }
+  next();
+});
 
 export default router;

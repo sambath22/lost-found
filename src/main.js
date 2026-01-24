@@ -8,15 +8,10 @@ import './assets/css/main.css';
 import App from './App.vue'
 import router from './router'
 
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-import "bootstrap-icons/font/bootstrap-icons.css";
-import "@/assets/main.css"
-
 import BaseButton from './components/base/BaseButton.vue'
 import BaseInput from './components/base/BaseInput.vue'
 import BaseModal from './components/base/BaseModal.vue'
-import BaseSelect from './components/base/BaseModal.vue'
+import BaseSelect from './components/base/BaseSelect.vue'
 import BaseTable from './components/base/BaseTable.vue'
 
 const app = createApp(App)

@@ -1,199 +1,7 @@
-<!-- <script setup>
-import { ref, onMounted, watch } from 'vue';
-import { useCategoryStore } from '@/stores/categoryStore';
-
-const categoryStore = useCategoryStore();
-const isLoading = ref(false);
-
-const search = ref('');
-const categories = ref([]);
-
-const columns = [
-    { key: 'name', label: 'Category Name' },
-];
-
-const fetchCategories = async () => {
-    try {
-        isLoading.value = true;
-        await categoryStore.fetchCategories({ search: search.value });
-        categories.value = categoryStore.categories;
-    } catch (err) {
-        throw err;
-    } finally {
-        isLoading.value = false;
-    }
-}
-
-onMounted(async () => await fetchCategories());
-
-let timeOut = null;
-watch(search, () => {
-    clearTimeout(timeOut);
-    timeOut = setTimeout(async () => {
-        await fetchCategories();
-    }, 500);
-});
-
-const showDeleteModal = ref(false)
-const selectedCategoryId = ref(null)
-
-const openDeleteModal = (id) => {
-    selectedCategoryId.value = id
-    showDeleteModal.value = true
-}
-
-const confirmDelete = async () => {
-    if (!selectedCategoryId.value) return
-
-    try {
-        isLoading.value = true
-        await categoryStore.deleteCategory(selectedCategoryId.value)
-        categories.value = categories.value.filter(
-            category => category.id !== selectedCategoryId.value
-        )
-        showDeleteModal.value = false
-        selectedCategoryId.value = null
-    } catch (err) {
-        throw err
-    } finally {
-        isLoading.value = false
-    }
-}
-
-const showEditModal = ref(false)
-const selectedCategory = ref(null)
-const editName = ref('')
-
-const openEditModal = (id) => {
-    const category = categories.value.find(c => c.id === id)
-    if (category) {
-        selectedCategory.value = category
-        editName.value = category.name
-        showEditModal.value = true
-    }
-}
-
-const confirmEdit = async () => {
-    if (!selectedCategory.value || !editName.value.trim()) return
-
-    try {
-        isLoading.value = true
-        await categoryStore.updateCategory(selectedCategory.value.id, { name: editName.value })
-
-        const index = categories.value.findIndex(c => c.id === selectedCategory.value.id)
-        if (index !== -1) {
-            categories.value[index].name = editName.value
-        }
-
-        showEditModal.value = false
-        selectedCategory.value = null
-        editName.value = ''
-    } catch (err) {
-        throw err
-    } finally {
-        isLoading.value = false
-    }
-}
-
-const showCreateModal = ref(false)
-const newCategoryName = ref('')
-
-const openCreateModal = () => {
-    newCategoryName.value = ''
-    showCreateModal.value = true
-}
-
-const confirmCreate = async () => {
-    if (!newCategoryName.value.trim()) return
-
-    try {
-        isLoading.value = true
-        const res = await categoryStore.createCategory({ name: newCategoryName.value })
-
-        if (res.result) {
-            categories.value.push(res.data)
-            showCreateModal.value = false
-            newCategoryName.value = ''
-        }
-    } catch (err) {
-        throw err
-    } finally {
-        isLoading.value = false
-    }
-}
-
-</script>
-
-<template>
-    <div class="container my-5 bg-black">
-        <div class="d-flex justify-content-between">
-            <h1 class="fw-bold">Categories</h1>
-            <div>
-                <BaseButton variant="dark" :isLoading="isLoading" @clicked="openCreateModal">Create category
-                </BaseButton>
-            </div>
-        </div>
-        <BaseInput v-model="search" placeholder="Search category..."></BaseInput>
-        <div class="my-5">
-            <BaseTable :columns="columns" :items="categories" :isLoading="isLoading" @edit="openEditModal"
-                @delete="openDeleteModal">
-            </BaseTable>
-        </div>
-
-        <BaseModal :isOpen="showDeleteModal" title="Confirm Delete" @close="showDeleteModal = false">
-            <p>Are you sure you want to delete this category?</p>
-
-            <div class="d-flex justify-content-end gap-2 mt-3">
-                <BaseButton variant="secondary" @clicked="showDeleteModal = false">
-                    Cancel
-                </BaseButton>
-                <BaseButton variant="danger" :isLoading="isLoading" @clicked="confirmDelete">
-                    Delete
-                </BaseButton>
-            </div>
-        </BaseModal>
-
-        <BaseModal :isOpen="showEditModal" title="Edit Category" @close="showEditModal = false">
-            <div class="mb-3">
-                <label for="categoryName" class="form-label">Category Name</label>
-                <input id="categoryName" v-model="editName" type="text" class="form-control"
-                    placeholder="Enter category name" />
-            </div>
-
-            <div class="d-flex justify-content-end gap-2 mt-3">
-                <BaseButton variant="secondary" @clicked="showEditModal = false">
-                    Cancel
-                </BaseButton>
-                <BaseButton variant="primary" :isLoading="isLoading" @clicked="confirmEdit">
-                    Save
-                </BaseButton>
-            </div>
-        </BaseModal>
-
-        <BaseModal :isOpen="showCreateModal" title="Create Category" @close="showCreateModal = false">
-            <div class="mb-3">
-                <label for="newCategoryName" class="form-label">Category Name</label>
-                <input id="newCategoryName" v-model="newCategoryName" type="text" class="form-control"
-                    placeholder="Enter category name" />
-            </div>
-
-            <div class="d-flex justify-content-end gap-2 mt-3">
-                <BaseButton variant="secondary" @clicked="showCreateModal = false">
-                    Cancel
-                </BaseButton>
-                <BaseButton variant="primary" :isLoading="isLoading" @clicked="confirmCreate">
-                    Create
-                </BaseButton>
-            </div>
-        </BaseModal>
-
-    </div>
-</template> -->
-
 <script setup>
 import { ref, onMounted, watch } from "vue";
-import { storeToRefs } from "pinia";
 import { useCategoryStore } from "@/stores/categoryStore";
+import { formatDate } from '../../utils/formatDate'
 
 const categoryStore = useCategoryStore();
 
@@ -202,15 +10,51 @@ let timeout = null;
 const isLoading = ref(false);
 const categories = ref([])
 
+const gettoken = localStorage.getItem('token')
+
 const columns = [
+    { key: "id", label: "ID" },
     { key: "name", label: "Category Name" },
-    { key: 'description', label: 'Description' }
+    { key: 'description', label: 'Description' },
+    { key: 'createdAt', label: 'CreatedAt' }
 ];
+
+const sortBy = ref(null);
+const sortDir = ref(null);
+
+const SORT_BY_OPTIONS = [
+    { id: "id", name: "ID" },
+    { id: "name", name: "Name" },
+    { id: "createdAt", name: "Created At" },
+];
+
+const SORT_DIR_OPTIONS = [
+    { id: "ASC", name: "Ascending" },
+    { id: "DESC", name: "Descending" },
+];
+
+// const fetchCategories = async () => {
+//     try {
+//         isLoading.value = true;
+//         await categoryStore.fetchCategories({ search: search.value });
+//         categories.value = categoryStore.categories;
+//     } catch (err) {
+//         throw err;
+//     } finally {
+//         isLoading.value = false;
+//     }
+// };
 
 const fetchCategories = async () => {
     try {
         isLoading.value = true;
-        await categoryStore.fetchCategories({ search: search.value });
+
+        await categoryStore.fetchCategories({
+            search: search.value,
+            sortBy: sortBy.value?.id,
+            sortDir: sortDir.value?.id,
+        });
+
         categories.value = categoryStore.categories;
     } catch (err) {
         throw err;
@@ -228,6 +72,10 @@ watch(search, () => {
     }, 500);
 });
 
+watch([sortBy, sortDir], async () => {
+    await fetchCategories();
+});
+
 // ================= DELETE =================
 const showDeleteModal = ref(false);
 const selectedCategoryId = ref(null);
@@ -243,9 +91,8 @@ const confirmDelete = async () => {
     try {
         isLoading.value = true
         await categoryStore.deleteCategory(selectedCategoryId.value)
-        categories.value = categories.value.filter(
-            category => category.id !== selectedCategoryId.value
-        )
+        categories.value = categories.value.filter(c => c.id !== selectedCategoryId.value);
+
         showDeleteModal.value = false
         selectedCategoryId.value = null
     } catch (err) {
@@ -272,43 +119,24 @@ const openEditModal = (id) => {
 };
 
 const confirmEdit = async () => {
-    // await categoryStore.updateCategory(selectedCategory.value.id, {
-    //     name: editName.value,
-    //     description: editDescription.value,
-    // });
-
-    // selectedCategory.value.name = editName.value;
-    // selectedCategory.value.description = editDescription.value;
-    // showEditModal.value = false;
-    //
     if (!selectedCategory.value || !editName.value || !editDescription.value) return;
 
     try {
         isLoading.value = true;
         // send payload to backend
-        // const res = await categoryStore.updateCategory({
-        //     name: editName.value,
-        //     description: editDescription.value,
-        // });
+        await categoryStore.updateCategory(selectedCategory.value.id, { name: editName.value, description: editDescription.value })
 
-        await categoryStore.updateCategory(selectedCategory.value.id, {name: editName.value, description: editDescription.value})
-
-        // res.data.data contains the newly created category
-        // categories.value.unshift(res.data.data);
-
-        const index = categories.value.findIndex(c => c.id === selectedCategory.value.id)
+        const index = categories.value.findIndex(c => c.id === selectedCategory.value.id);
         if (index !== -1) {
-            categories.value[index].name = editName.value
-            categories.value[index].description = editDescription.value
+            categories.value[index] = { ...categories.value[index], name: editName.value, description: editDescription.value };
         }
 
         showEditModal.value = false;
         editName.value = "";
         editDescription.value = "";
     } catch (err) {
-        // console.error("Create category failed:", err.response?.data || err);
         throw err
-    } finally{ 
+    } finally {
         isLoading.value = false;
     }
 };
@@ -335,23 +163,22 @@ const confirmCreate = async () => {
             description: newCategoryDescription.value,
         });
 
-        // res.data.data contains the newly created category
-        // categories.value.unshift(res.data.data);
-
         if (res.result) {
-            categories.value.push(res.data)
+            categories.value = [...categories.value, res.data];
             showCreateModal.value = false;
             newCategoryName.value = "";
             newCategoryDescription.value = "";
         }
 
     } catch (err) {
-        // console.error("Create category failed:", err.response?.data || err);
         throw err
     } finally {
         isLoading.value = false
     }
 };
+
+
+
 
 
 </script>
@@ -360,55 +187,82 @@ const confirmCreate = async () => {
     <div class="container my-5">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="fw-bold">Categories</h2>
-            <BaseButton variant="dark" @clicked="openCreateModal">
+            <BaseButton variant="primary" @click="openCreateModal">
                 Create category
             </BaseButton>
         </div>
 
         <BaseInput v-model="search" placeholder="Search category..." class="mb-4" />
+        <div class="d-flex gap-3 mb-4">
+            <BaseSelect v-model="sortBy" :items="SORT_BY_OPTIONS" labelField="name" valueField="id"
+                textField="Sort By" :token="gettoken" baseUrl="http://ant-g2-landf.tt.linkpc.net/api/v1/categories?_page=1&_per_page=10&search&sortDir=DESC&sortBy=id"/>
+
+            <BaseSelect v-model="sortDir" :items="SORT_DIR_OPTIONS" labelField="name" valueField="id"
+                textField="Sort Direction" />
+        </div>
 
         <BaseTable :columns="columns" :items="categories" :isLoading="isLoading" @edit="openEditModal"
-            @delete="openDeleteModal" />
+            @delete="openDeleteModal">
+            <template #column-id="{ item }">
+                #{{ item.id }}
+            </template>
+            <template #column-createdAt="{ item }">
+                {{ formatDate(item.createdAt) }}
+            </template>
+        </BaseTable>
 
         <!-- DELETE MODAL -->
-        <BaseModal :isOpen="showDeleteModal" title="Confirm Delete" @close="showDeleteModal = false">
-            <p>Are you sure you want to delete this category?</p>
-            <div class="d-flex justify-content-end gap-2 mt-3">
-                <BaseButton variant="secondary" @clicked="showDeleteModal = false">
+        <BaseModal :isClose="showDeleteModal" title="Confirm Delete" @closeModal="showDeleteModal = false">
+            <template #body>
+                <p>Are you sure you want to delete this category?</p>
+            </template>
+            <template #btnClose>
+                <BaseButton variant="secondary" @click="showDeleteModal = false">
                     Cancel
                 </BaseButton>
-                <BaseButton variant="danger" :isLoading="isLoading" @clicked="confirmDelete">
+            </template>
+            <template #btnActive>
+                <BaseButton variant="danger" :isLoading="isLoading" @click="confirmDelete">
                     Delete
                 </BaseButton>
-            </div>
+            </template>
         </BaseModal>
 
         <!-- EDIT MODAL -->
-        <BaseModal :isOpen="showEditModal" title="Edit Category" @close="showEditModal = false">
-            <input v-model="editName" class="form-control mb-3" />
-            <input v-model="editDescription" class="form-control" />
-            <div class="d-flex justify-content-end gap-2 mt-3">
-                <BaseButton variant="secondary" @clicked="showEditModal = false">
+        <BaseModal :isClose="showEditModal" title="Edit Category" @closeModal="showEditModal = false">
+            <template #body>
+                <input v-model="editName" class="form-control mb-3" />
+                <input v-model="editDescription" class="form-control" />
+            </template>
+            <template #btnClose>
+                <BaseButton variant="secondary" @click="showEditModal = false">
                     Cancel
                 </BaseButton>
-                <BaseButton variant="primary" :isLoading="isLoading" @clicked="confirmEdit">
+            </template>
+            <template #btnActive>
+                <BaseButton variant="primary" :isLoading="isLoading" @click="confirmEdit">
                     Save
                 </BaseButton>
-            </div>
+            </template>
         </BaseModal>
 
         <!-- CREATE MODAL -->
-        <BaseModal :isOpen="showCreateModal" title="Create Category" @close="showCreateModal = false">
-            <input v-model="newCategoryName" class="form-control mb-3" />
-            <input v-model="newCategoryDescription" class="form-control" />
-            <div class="d-flex justify-content-end gap-2 mt-3">
-                <BaseButton variant="secondary" @clicked="showCreateModal = false">
+        <BaseModal :isClose="showCreateModal" title="Create Category" @closeModal="showCreateModal = false">
+            <template #body>
+                <input v-model="newCategoryName" class="form-control mb-3" />
+                <input v-model="newCategoryDescription" class="form-control" />
+            </template>
+
+            <template #btnClose>
+                <BaseButton variant="secondary" @click="showCreateModal = false">
                     Cancel
                 </BaseButton>
-                <BaseButton variant="primary" :isLoading="isLoading" @clicked="confirmCreate">
+            </template>
+            <template #btnActive>
+                <BaseButton variant="primary" :isLoading="isLoading" @click="confirmCreate">
                     Create
                 </BaseButton>
-            </div>
+            </template>
         </BaseModal>
     </div>
 </template>

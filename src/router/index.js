@@ -50,7 +50,7 @@ const routes = [
     meta: { requiresAuth: true },
     children: [
       {
-        path: "categories",
+        path: "/categories",
         name: "Categories",
         component: CategoryList,
         meta: { title: "Categories" },

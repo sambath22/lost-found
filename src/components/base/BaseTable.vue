@@ -2,11 +2,7 @@
   <table class="table align-middle border base-table">
     <thead class="table-light">
       <tr>
-        <th
-          v-for="col in columns"
-          :key="col.key"
-          class="truncate-header"
-        >
+        <th v-for="col in columns" :key="col.key" class="truncate-header">
           {{ col.label }}
         </th>
         <th class="text-center truncate-header">Actions</th>
@@ -27,43 +23,27 @@
 
       <!-- No data -->
       <tr v-else-if="!items.length">
-        <td
-          :colspan="columns.length + 1"
-          class="text-center py-5"
-        >
+        <td :colspan="columns.length + 1" class="text-center py-5">
           <p class="fw-semibold mb-0">No data found</p>
         </td>
       </tr>
 
       <!-- Data rows -->
       <tr v-else v-for="item in items" :key="item.id">
-        <td
-          v-for="col in columns"
-          :key="col.key"
-          class="truncate-cell"
-        >
+        <td v-for="col in columns" :key="col.key" class="truncate-cell">
           <slot :name="`column-${col.key}`" :item="item">
-            <div
-              class="truncate-text"
-              :title="item[col.key]"
-            >
+            <div class="truncate-text" :title="item[col.key]">
               {{ item[col.key] }}
             </div>
           </slot>
         </td>
 
         <td class="text-center truncate-cell">
-          <button
-            class="btn border-0 me-2 text-primary"
-            @click="$emit('edit', item.id)"
-          >
+          <button class="btn border-0 me-2 text-primary" @click="$emit('edit', item.id)">
             <i class="bi bi-pencil-square"></i>
           </button>
 
-          <button
-            class="btn btn-sm border-0 text-danger"
-            @click="$emit('delete', item.id)"
-          >
+          <button class="btn btn-sm border-0 text-danger" @click="$emit('delete', item.id)">
             <i class="bi bi-trash3"></i>
           </button>
         </td>
@@ -165,7 +145,8 @@ const handleDelete = (id) => {
 /* ---- Table Layout ---- */
 .base-table {
   width: 100%;
-  table-layout: fixed; /* REQUIRED for truncation */
+  table-layout: fixed;
+  /* REQUIRED for truncation */
   border-collapse: collapse;
 }
 

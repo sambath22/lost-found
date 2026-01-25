@@ -54,7 +54,7 @@
 
         <td class="text-center truncate-cell">
           <button
-            class="btn border-0 me-2 text-primary"
+            class="btn border-0 me-2 text-warning"
             @click="$emit('edit', item.id)"
           >
             <i class="bi bi-pencil-square"></i>

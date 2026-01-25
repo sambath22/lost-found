@@ -17,6 +17,9 @@ import VerifyOTP from "@/modules/auth/verifyOTP.vue";
 import AdminLayout from "@/app/layouts/AdminLayout.vue";
 import CategoryList from "@/modules/categories/CategoryList.vue";
 import HomePage from "@/modules/home/HomePage.vue";
+import Dashboard from "../modules/admin/Dashboard.vue";
+import User from "../modules/user/User.vue";
+import ReportList from "../modules/reports/ReportList.vue";
 
 // =========================
 // Route Definitions
@@ -48,17 +51,35 @@ const routes = [
     path: "/admin",
     component: AdminLayout,
     meta: { requiresAuth: true },
+    redirect: { name: "Dashboard" }, // ✅ redirect here
     children: [
+      {
+        path: "dashboard",
+        name: "Dashboard",
+        component: Dashboard,
+        meta: { title: "Categories" },
+      },
+      {
+        path: "users",
+        name: "Users",
+        component: User,
+        meta: { title: "Categories" },
+      },
       {
         path: "categories",
         name: "Categories",
         component: CategoryList,
         meta: { title: "Categories" },
       },
+      {
+        path: "reports",
+        name: "Reports",
+        component: ReportList,
+        meta: { title: "Categories" },
+      },
       // Add more admin children here as needed
     ],
   },
-
   // -------------------------
   // Catch-all / 404 route (optional)
   // -------------------------

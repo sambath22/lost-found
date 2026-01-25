@@ -4,7 +4,7 @@
     <Sidebar :isOpen="showSidebar" />
 
     <!-- Main Content -->
-    <main class="content mt-5" :class="{ expanded: !showSidebar }">
+    <main class="content" >
       <router-view />
     </main>
   </div>
@@ -15,7 +15,7 @@ import { ref } from "vue";
 import Navbar from "@/components/layout/NavbarAdmin.vue";
 import Sidebar from "@/components/layout/SidebarAdmin.vue";
 
-const showSidebar = ref(true);
+const showSidebar = ref(false);
 
 const handleToggleSidebar = () => {
   showSidebar.value = !showSidebar.value;
@@ -28,12 +28,14 @@ const handleToggleSidebar = () => {
 }
 
 .content {
-  margin-left: 250px;
+  margin-left: 21% !important;
   padding: 1.5rem;
   transition: margin-left 0.3s ease;
 }
 
-.content.expanded {
-  margin-left: 0;
+@media (max-width: 992px) {
+  .content{
+    margin-left: 0 !important;
+  }
 }
 </style>

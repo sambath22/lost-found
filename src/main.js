@@ -18,6 +18,8 @@ import BaseInput from './components/base/BaseInput.vue'
 import BaseModal from './components/base/BaseModal.vue'
 import BaseSelect from './components/base/BaseModal.vue'
 import BaseTable from './components/base/BaseTable.vue'
+import BaseComponents from "@/plugins/base-components";
+
 
 const app = createApp(App)
 
@@ -29,5 +31,6 @@ app.component("BaseTable", BaseTable);
 
 app.use(createPinia())
 app.use(router)
+app.use(BaseComponents);
 
 app.mount('#app')

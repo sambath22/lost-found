@@ -9,7 +9,7 @@
         @click.self="$emit('closeModal')"
       >
         <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content border-0 rounded-4">
+          <div class="modal-content m-auto border-0 rounded-4">
             <!-- Header -->
             <div class="modal-header border-0 flex-column justify-content-center pt-4 px-3" :class="theme">
               <div class="icon d-flex justify-content-center align-items-center rounded-circle" :class="`bg-icon-${theme}`">
@@ -136,6 +136,10 @@ function isClose(){
     display: block;
   }
 
+  .modal-content{
+    width: 450px;
+  }
+
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -153,7 +157,7 @@ function isClose(){
 
   .modal-enter-active .modal-dialog,
   .modal-leave-active .modal-dialog {
-    transition: transform 0.3s ease-out;
+    transition: transform 0.15s ease-out;
   }
 
   .modal-enter-from,

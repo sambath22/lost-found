@@ -1,5 +1,5 @@
 <template>
-  <div class="sidebar">
+  <div class="sidebar col-lg-3 d-none d-lg-block">
     <!-- Logo Section -->
     <div class="logo-section">
       <div class="d-flex align-items-center gap-3">
@@ -7,7 +7,7 @@
           <!-- Logo SVG -->
         </div>
         <div class="logo-text">
-          <h1>ANT Lost&Found</h1>
+          <h1>FindFound</h1>
           <p>Admin Panel</p>
         </div>
       </div>
@@ -15,102 +15,76 @@
 
     <!-- Navigation Menu -->
     <nav class="nav-menu">
-      <a
-        href="#"
+      <router-link
+        :to="{ name: 'Dashboard' }"
         class="nav-item"
-        :class="{ active: activePage === 'dashboard' }"
-        @click.prevent="setActive('dashboard')"
       >
-        <!-- Dashboard SVG -->
-        <span>Dashboard</span>
-      </a>
+        Dashboard
+      </router-link>
 
-      <a
-        href="#"
+      <router-link
+        :to="{ name: 'Users' }"
         class="nav-item"
-        :class="{ active: activePage === 'users' }"
-        @click.prevent="setActive('users')"
       >
-        <!-- Users SVG -->
-        <span>Users</span>
-      </a>
+        Users
+      </router-link>
 
-      <a
-        href="#"
+      <router-link
+        :to="{ name: 'Categories' }"
         class="nav-item"
-        :class="{ active: activePage === 'categories' }"
-        @click.prevent="setActive('categories')"
       >
-        <!-- Categories SVG -->
-        <span>Categories</span>
-      </a>
+        Categories
+      </router-link>
 
-      <a
-        href="#"
+      <router-link
+        :to="{ name: 'Reports' }"
         class="nav-item"
-        :class="{ active: activePage === 'reports' }"
-        @click.prevent="setActive('reports')"
       >
-        <!-- Reports SVG -->
-        <span>Reports</span>
-      </a>
-
-      <a
-        href="#"
-        class="nav-item"
-        :class="{ active: activePage === 'profile' }"
-        @click.prevent="setActive('profile')"
-      >
-        <!-- Profile SVG -->
-        <span>Profile</span>
-      </a>
+        Reports
+      </router-link>
     </nav>
 
     <!-- User Section -->
     <div class="user-section">
-      <div class="d-flex align-items-center gap-3 mb-3">
-        <div class="user-avatar">👤</div>
-        <div class="user-details">
-          <h3>Admin User</h3>
-          <p>admin@ant.com</p>
-        </div>
-      </div>
-      <button class="logout-btn">
+      <base-button icon="person-fill-gear" variant="success" class="security-btn">
+        <!-- Logout SVG -->
+        <span>Security</span>
+      </base-button><br>
+      <base-button @click="isOpen" icon="box-arrow-right" variant="danger" class="logout-btn">
         <!-- Logout SVG -->
         <span>Logout</span>
-      </button>
+      </base-button>
     </div>
-  </div>
+    <BaseModal
+      :title="'Logout'"
+      :icon="'exclamation-triangle'"
+      :theme="'danger'"
+      :isClose="showModal"
+      @closeModal="showModal = true"
+    >
+      <template #body>
+        <p>Are you sure ?</p>
+      </template>
+      <template #btnClose>
+        <BaseButton variant="cancel" icon="x-circle" class="col-6" @click="isOpen">Close</BaseButton>
+      </template>
+      <template #btnActive>
+        <BaseButton variant="danger" icon="check-circle" class="col-6 ">Confirm</BaseButton>
+      </template>
+    </BaseModal>
+    </div>
 </template>
 
 <script setup>
 import { ref } from "vue";
+const showModal = ref(false);
+function isOpen(){
+  showModal.value = !showModal.value
+}
 
-const activePage = ref("dashboard"); // default active
-
-const setActive = (page) => {
-  activePage.value = page;
-};
 </script>
 
 <style scoped>
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  color: #adb5bd;
-  text-decoration: none;
-  transition: background-color 0.3s ease;
-}
-
-.nav-item.active {
-  background-color: #343a40;
-  color: #fff;
-}
-</style>
-
-    <style scoped>
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -118,7 +92,6 @@ body {
 }
 
 .sidebar {
-  width: 300px;
   height: 100vh;
   background-color: #ffffff;
   border-right: 1px solid #e5e7eb;
@@ -127,6 +100,11 @@ body {
   position: fixed;
   left: 0;
   top: 0;
+  transition: .3s;
+    width: 21%;
+    flex:0 0 auto;
+  position: fixed;
+  z-index: 99;
 }
 
 .logo-section {
@@ -188,7 +166,7 @@ body {
   color: #111827;
 }
 
-.nav-item.active {
+.router-link-active {
   background-color: #dbeafe;
   color: #2563eb;
 }
@@ -200,8 +178,14 @@ body {
 }
 
 .user-section {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
   padding: 20px;
   border-top: 1px solid #e5e7eb;
+  background-color: #ffffff;
 }
 
 .user-avatar {
@@ -228,7 +212,7 @@ body {
   margin-bottom: 0;
 }
 
-.logout-btn {
+.logout-btn,.security-btn {
   width: 100%;
   display: flex;
   align-items: center;
@@ -253,5 +237,10 @@ body {
 .logout-btn svg {
   width: 18px;
   height: 18px;
+}
+@media (max-width: 992px) {
+  .logo-section{
+    opacity: 0;
+  }
 }
 </style>

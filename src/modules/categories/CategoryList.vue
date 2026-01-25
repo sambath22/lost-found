@@ -357,7 +357,7 @@ const confirmCreate = async () => {
 </script>
 
 <template>
-    <div class="container my-5">
+    <div class="container ">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="fw-bold">Categories</h2>
             <BaseButton variant="dark" @clicked="openCreateModal">

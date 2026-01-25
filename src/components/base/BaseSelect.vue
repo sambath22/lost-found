@@ -37,76 +37,45 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, watch } from "vue";
+import { ref, computed, watch } from "vue";
 
-/* ---------------- STATE ---------------- */
 const open = ref(false);
 const selected = ref(null);
-const items = ref([]);
 
 /* ---------------- PROPS ---------------- */
 const props = defineProps({
   modelValue: { type: Object, default: null },
+  items: { type: Array, required: true }, // 👈 items come from parent
   textField: { type: String, default: "Select an option" },
   labelField: { type: String, default: "name" },
   valueField: { type: String, default: "id" },
-  token: { type: String, default: "" },
-  baseUrl: { type: String, default: "" },
 });
 
 /* ---------------- EMIT ---------------- */
 const emit = defineEmits(["update:modelValue"]);
 
 /* ---------------- COMPUTED ---------------- */
-const displayText = computed(() => {
-  return selected.value
-    ? selected.value[props.labelField]
-    : props.textField;
-});
+const displayText = computed(() =>
+  selected.value ? selected.value[props.labelField] : props.textField
+);
 
 /* ---------------- WATCH ---------------- */
-/* Sync when parent changes v-model */
 watch(
   () => props.modelValue,
-  (val) => {
-    selected.value = val;
-  },
+  (val) => (selected.value = val),
   { immediate: true }
 );
 
 /* ---------------- METHODS ---------------- */
-function toggleDropdown() {
-  open.value = !open.value;
-}
+const toggleDropdown = () => (open.value = !open.value);
 
-function selectItem(item) {
+const selectItem = (item) => {
   selected.value = item;
   open.value = false;
   emit("update:modelValue", item);
-}
-
-/* ---------------- API ---------------- */
-async function fetchItems() {
-  try {
-    const res = await fetch(`${props.baseUrl}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        ...(props.token && {
-          Authorization: `Bearer ${props.token}`,
-        }),
-      },
-    });
-
-    const data = await res.json();
-    items.value = data?.data?.items || [];
-  } catch (err) {
-    console.error("Failed to fetch dropdown items:", err);
-  }
-}
-
-onMounted(fetchItems);
+};
 </script>
+
 
 <!-- How to use Base select -->
 <!-- <BaseSelect textField="Choose Option" baseUrl="http://ant-g2-landf.tt.linkpc.net/api/v1/categories?_page=1&_per_page=10&search&sortDir=DESC&sortBy=id" token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjM1LCJpYXQiOjE3NjkxMjkyOTEsImV4cCI6MTc2OTczNDA5MX0.2x5H6Qeuj5YAJJbs2cnrijt5K-GNyJrLa6aCBNAx7Ro"></BaseSelect> -->

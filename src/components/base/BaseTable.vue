@@ -29,7 +29,7 @@
       </tr>
 
       <!-- Data rows -->
-      <tr v-else v-for="item in items" :key="item.id">
+      <tr v-else v-for="item in items" :key="item.id" class="table-row" @click="$emit('rowClick', item)">
         <td v-for="col in columns" :key="col.key" class="truncate-cell">
           <slot :name="`column-${col.key}`" :item="item">
             <div class="truncate-text" :title="item[col.key]">
@@ -39,11 +39,11 @@
         </td>
 
         <td class="text-center truncate-cell">
-          <button class="btn border-0 me-2 text-primary" @click="$emit('edit', item.id)">
+          <button class="btn border-0 me-2 text-primary" @click.stop="$emit('edit', item.id)">
             <i class="bi bi-pencil-square"></i>
           </button>
 
-          <button class="btn btn-sm border-0 text-danger" @click="$emit('delete', item.id)">
+          <button class="btn btn-sm border-0 text-danger" @click.stop="$emit('delete', item.id)">
             <i class="bi bi-trash3"></i>
           </button>
         </td>
@@ -68,7 +68,7 @@ defineProps({
   },
 });
 
-defineEmits(["edit", "delete"]);
+defineEmits(["edit", "delete", "rowClick"]);
 </script>
 
 <!-- How to use Base Table -->
@@ -142,6 +142,7 @@ const handleDelete = (id) => {
 </script> -->
 
 <style scoped>
+
 /* ---- Table Layout ---- */
 .base-table {
   width: 100%;
@@ -167,5 +168,14 @@ const handleDelete = (id) => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+
+.table-row {
+  cursor: pointer;
+}
+
+.table-row:hover > td {
+  background-color: #f8f9fa !important;
 }
 </style>

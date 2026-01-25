@@ -19,7 +19,7 @@
     <!-- Dropdown list -->
     <ul v-if="open" class="dropdown-list">
       <li
-        v-for="item in items"
+        v-for="item in props.items"
         :key="item[valueField]"
         @click.stop="selectItem(item)"
         :class="{ active: item[valueField] === selected?.[valueField] }"
@@ -42,16 +42,24 @@ import { ref, onMounted, computed, watch } from "vue";
 /* ---------------- STATE ---------------- */
 const open = ref(false);
 const selected = ref(null);
-const items = ref([]);
+// const items = ref([]);
 
 /* ---------------- PROPS ---------------- */
+// const props = defineProps({
+//   modelValue: { type: Object, default: null },
+//   textField: { type: String, default: "Select an option" },
+//   labelField: { type: String, default: "name" },
+//   valueField: { type: String, default: "id" },
+//   // token: { type: String, default: "" },
+//   // baseUrl: { type: String, default: "" },
+// });
+
 const props = defineProps({
   modelValue: { type: Object, default: null },
+  items: { type: Array, default: () => [] }, // ✅ IMPORTANT
   textField: { type: String, default: "Select an option" },
   labelField: { type: String, default: "name" },
   valueField: { type: String, default: "id" },
-  token: { type: String, default: "" },
-  baseUrl: { type: String, default: "" },
 });
 
 /* ---------------- EMIT ---------------- */
@@ -86,26 +94,26 @@ function selectItem(item) {
 }
 
 /* ---------------- API ---------------- */
-async function fetchItems() {
-  try {
-    const res = await fetch(`${props.baseUrl}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        ...(props.token && {
-          Authorization: `Bearer ${props.token}`,
-        }),
-      },
-    });
+// async function fetchItems() {
+//   try {
+//     const res = await fetch(`${props.baseUrl}`, {
+//       method: "GET",
+//       headers: {
+//         "Content-Type": "application/json",
+//         ...(props.token && {
+//           Authorization: `Bearer ${props.token}`,
+//         }),
+//       },
+//     });
 
-    const data = await res.json();
-    items.value = data?.data?.items || [];
-  } catch (err) {
-    console.error("Failed to fetch dropdown items:", err);
-  }
-}
+//     const data = await res.json();
+//     items.value = data?.data?.items || [];
+//   } catch (err) {
+//     console.error("Failed to fetch dropdown items:", err);
+//   }
+// }
 
-onMounted(fetchItems);
+// onMounted(fetchItems);
 </script>
 
 <!-- How to use Base select -->

@@ -16,7 +16,8 @@ const columns = [
     { key: "id", label: "ID" },
     { key: "name", label: "Category Name" },
     { key: 'description', label: 'Description' },
-    { key: 'createdAt', label: 'CreatedAt' }
+    { key: 'createdAt', label: 'CreatedAt' },
+    { key: 'updatedAt', label: 'UpdatedAt' }
 ];
 
 const sortBy = ref(null);
@@ -178,36 +179,51 @@ const confirmCreate = async () => {
 };
 
 
+//detail
+const showDetailModal = ref(false);
+const selectedCategoryDetail = ref(null);
 
-
+const openDetailModal = (category) => {
+    selectedCategoryDetail.value = category;
+    showDetailModal.value = true;
+};
 
 </script>
 
 <template>
     <div class="container my-5">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="fw-bold">Categories</h2>
+            <div>
+                <h2 class="fw-bold">Categories</h2>
+                <p class="text-muted">Create and manage categories for different types of Categories</p>
+            </div>
             <BaseButton variant="primary" @click="openCreateModal">
                 Create category
             </BaseButton>
         </div>
 
-        <BaseInput v-model="search" placeholder="Search category..." class="mb-4" />
-        <div class="d-flex gap-3 mb-4">
-            <BaseSelect v-model="sortBy" :items="SORT_BY_OPTIONS" labelField="name" valueField="id"
-                textField="Sort By" :token="gettoken" baseUrl="http://ant-g2-landf.tt.linkpc.net/api/v1/categories?_page=1&_per_page=10&search&sortDir=DESC&sortBy=id"/>
+        <div class="card mb-3">
+            <div class="card-body row">
+                <div class="col-8"><BaseInput v-model="search" placeholder="Search category..."/></div>
+                <div class="col-2"><BaseSelect v-model="sortBy" :items="SORT_BY_OPTIONS" labelField="name" valueField="id"
+                    textField="Sort By" class="mt-4"/>
+</div>
+                <div class="col-2"><BaseSelect v-model="sortDir" :items="SORT_DIR_OPTIONS" labelField="name" valueField="id"
+                    textField="Sort Direction" class="mt-4"/></div>
+            </div>
 
-            <BaseSelect v-model="sortDir" :items="SORT_DIR_OPTIONS" labelField="name" valueField="id"
-                textField="Sort Direction" />
         </div>
 
         <BaseTable :columns="columns" :items="categories" :isLoading="isLoading" @edit="openEditModal"
-            @delete="openDeleteModal">
+            @delete="openDeleteModal" @rowClick="openDetailModal">
             <template #column-id="{ item }">
                 #{{ item.id }}
             </template>
             <template #column-createdAt="{ item }">
                 {{ formatDate(item.createdAt) }}
+            </template>
+            <template #column-updatedAt="{ item }">
+                {{ formatDate(item.updatedAt) }}
             </template>
         </BaseTable>
 
@@ -261,6 +277,26 @@ const confirmCreate = async () => {
             <template #btnActive>
                 <BaseButton variant="primary" :isLoading="isLoading" @click="confirmCreate">
                     Create
+                </BaseButton>
+            </template>
+        </BaseModal>
+
+        <!-- DETAIL MODAL -->
+        <BaseModal :isClose="showDetailModal" title="Category Detail" icon="info-circle" theme="primary"
+            @closeModal="showDetailModal = false">
+            <template #body>
+                <div v-if="selectedCategoryDetail" class="text-start">
+                    <p><strong>ID:</strong> {{ selectedCategoryDetail.id }}</p>
+                    <p><strong>Name:</strong> {{ selectedCategoryDetail.name }}</p>
+                    <p><strong>Description:</strong> {{ selectedCategoryDetail.description }}</p>
+                    <p><strong>Created At:</strong> {{ formatDate(selectedCategoryDetail.createdAt) }}</p>
+                    <p><strong>UpdatedAt At:</strong> {{ formatDate(selectedCategoryDetail.updatedAt) }}</p>
+                </div>
+            </template>
+
+            <template #btnActive>
+                <BaseButton variant="primary" @click="showDetailModal = false">
+                    Close
                 </BaseButton>
             </template>
         </BaseModal>
